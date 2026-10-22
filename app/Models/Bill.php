@@ -4,17 +4,21 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Bill extends Model
 {
     protected $fillable = [
         'student_id',
+        'fee_type_id',
         'nama_tagihan',
         'tahun_ajaran',
         'keterangan',
+        'period_key',
         'bulan',
         'nominal',
         'status',
+        'diskon',
         'tanggal_bayar',
     ];
 
@@ -22,6 +26,11 @@ class Bill extends Model
     public function students(): BelongsTo
     {
         return $this->belongsTo(ElementaryStudent::class, 'student_id');
+    }
+
+    public function payment_allocation(): HasMany
+    {
+        return $this->hasMany(PaymentAllocation::class, 'bill_id');
     }
 
     public const NOMINAL_TAGIHAN = [ //ini bukan variable konstanta class dan variable berbeda disini
@@ -49,5 +58,20 @@ class Bill extends Model
         'oktober' => 'Oktober',
         'november' => 'November',
         'desember' => 'Desember',
+    ];
+
+     public const BULAN2 = [
+        1 => 'Januari',
+        2 => 'Februari',
+        3 => 'Maret',
+        4 => 'April',
+        5 => 'Mei',
+        6 => 'Juni',
+        7 => 'Juli',
+        8 => 'Agustus',
+        9 => 'September',
+        10 => 'Oktober',
+        11 => 'November',
+        12 => 'Desember',
     ];
 }

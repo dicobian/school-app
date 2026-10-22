@@ -16,14 +16,21 @@ return new class extends Migration
         Schema::create('bills', function (Blueprint $table) {
             $table->id();
             $table->foreignId('student_id')->constrained('elementary_students')->cascadeOnDelete();
-            $table->string('nama_tagihan');
+            $table->foreignId('fee_type_id')->constrained(('fee_types'))->cascadeOnDelete();
             $table->string('tahun_ajaran');
+            $table->string('nama_tagihan');
+            $table->string('period_key')->nullable();
+            $table->date('due_date')->nullable();
+            $table->unsignedBigInteger('diskon')->default(0);
+            $table->unsignedBigInteger('nominal');
+            $table->unsignedBigInteger('total')->storedAs('nominal - diskon')->after('diskon');
+            $table->unsignedBigInteger('paid_amount')->default(0);
+            $table->string('status')->default('belum_lunas');
             $table->text('keterangan')->nullable();
-            $table->decimal('nominal', 12, 2); // Nominal SPP (Presisi PostgreSQL)
             $table->timestamps();
-            // $table->unique([
-            //     'student_id', 'tahun_ajaran', 'nama_tagihan',
-            // ]);
+            $table->unique([
+                'student_id', 'tahun_ajaran', 'fee_type_id', 'period_key'
+            ], 'bills_unique_period');
         });
     }
 

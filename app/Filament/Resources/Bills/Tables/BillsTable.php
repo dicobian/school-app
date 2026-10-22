@@ -23,7 +23,7 @@ class BillsTable
                 TextColumn::make('nama_tagihan')
                     ->formatStateUsing(fn (?string $state) => $state ? str_replace('_', ' ', $state) : $state)
                     ->searchable(),
-                TextColumn::make('keterangan'),
+                // TextColumn::make('keterangan'),
                 TextColumn::make('tahun_ajaran')
                     ->searchable(),
                 TextColumn::make('nominal')

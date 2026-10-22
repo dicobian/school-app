@@ -28,6 +28,11 @@ class TabunganResource extends Resource
     protected static ?string $modelLabel = 'Tabungan';
     protected static ?string $pluralModelLabel = 'Tabungan';
 
+    public static function shouldRegisterNavigation(): bool
+    {
+        return false; // ✅ Menyembunyikan menu ini dari sidebar
+    }
+
     public static function form(Schema $schema): Schema
     {
         return TabunganForm::configure($schema);

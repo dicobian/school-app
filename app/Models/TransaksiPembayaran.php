@@ -4,15 +4,19 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class TransaksiPembayaran extends Model
 {
     protected $fillable =
     [
         'student_id',
+        // 'fee_type_id',
         'nama_pembayaran',
-        'kategori_pembayaran',
+        // 'kategori_pembayaran',
         'keterangan',
+        'metode',
         'tanggal_bayar',
         'nominal'
     ];
@@ -20,6 +24,36 @@ class TransaksiPembayaran extends Model
     public function students(): BelongsTo
     {
         return $this->belongsTo(ElementaryStudent::class, 'student_id');
+    }
+
+    public function allocation(): HasMany
+    {
+        return $this->hasMany(PaymentAllocation::class, 'payment_id');
+    }
+    public function bills(): BelongsToMany
+    {
+        return $this->belongsToMany(Bill::class, 'payment_allocations', 'payment_id', 'bill_id')
+                    ->withPivot('nominal')
+                    ->withTimeStamps();
+    }
+
+    // public function fee_type(): BelongsTo
+    // {
+    //     return $this->belongsTo(FeeType::class, 'fee_type_id');
+    // }
+
+    public static function nextNumber(): string
+    {
+        $prefix = 'KW/' . now()->format('Y/m') . '/';
+
+        $last = static::where('payment_number', 'like', $prefix . '%')
+            ->lockForUpdate()
+            ->orderByDesc('payment_number')
+            ->value('payment_number');
+
+        $next = $last ? ((int) substr($last, -4)) + 1 : 1;
+
+        return $prefix . str_pad($next, 4, '0', STR_PAD_LEFT);
     }
 
     public const JENIS_PEMBAYARAN = [

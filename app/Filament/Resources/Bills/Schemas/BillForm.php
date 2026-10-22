@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Bills\Schemas;
 
+use App\Models\AcademicYear;
 use App\Models\Bill;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\TextInput;
@@ -11,6 +12,8 @@ use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Components\Utilities\Get;
 use App\Models\ElementaryStudent;
 use App\Models\Classroom;
+use App\Models\FeeType;
+use Carbon\Traits\Date;
 use Filament\Support\RawJs;
 
 class BillForm
@@ -39,35 +42,67 @@ class BillForm
                     ->required()
                     ->searchable(), // seaarchable ini menjadikan dropdown punya fitur pencarian
 
-                Select::make('nama_tagihan')
-                    ->options([
-                        'infaq_bulanan_spp' => 'Infaq Bulanan / SPP',
-                        'buku' => 'Uang Buku',
-                        'daftar_ulang' => 'Daftar Ulang',
-                        'administrasi_kelas_6',
-                        'foto' => 'Foto',
-                        'rihlah' => 'Rihlah',
-                        'akhiru_sanah' => 'Akhiru Sanah',
-                        'pendaftaran_murid_baru' => 'Pendaftaran Murid Baru',
-                        'administrasi_murid_baru' => 'Administrasi Murid Baru',
-                    ])
+                Select::make('fee_type_id')
+                    ->options(function(){
+                        return FeeType::get()->pluck('name', 'id');
+                    })
                     ->live()
                     ->afterStateUpdated(function(Set $set, ?string $state){ //tanda tanya sebelum parameter artinya paramter tersebut boleh null
-                        $nominal = Bill::NOMINAL_TAGIHAN[$state] ?? null;
+                        $nominal = FeeType::where('id', $state)->value('nominal') ?? null;
                         if ($nominal!== null){
                             $set('nominal', $nominal);
                         }
                     })
                     ->label('jenis tagihan')
                     ->required(),
+                TextInput::make('nama_tagihan')
+                    ->label('Nama Tagihan'),
                 TextInput::make('nominal')
                     ->required()
                     ->numeric()
                     ->mask(RawJs::make('$money($input, \'.\', \',\', 0)')) // fungsi menambahkan tanda pemisah ribuan untuk memudahkan
                     ->stripCharacters(',') // menghapus karakter pemisah yang ditambahkan sebelumnya agar terkirim 1000000 bukan 1.000.000
-                    ->prefix('Rp'), //prefix tulisan pojok kiri di kolom
-                TextInput::make('tahun_ajaran')
-                    ->required(),
+                    ->prefix('Rp')
+                    ->live()
+                    ->afterStateUpdated(function(Set $set,Get $get, ?string $state){
+                        $bersihkan = function($value){
+                            return (int) preg_replace('/[^0-9\-]/', '', (string) $value);
+                        };
+                        $nominal = $bersihkan($state);
+                        $diskon = $bersihkan($get('diskon'));
+                        $total = $nominal - $diskon;
+                        $set('total', $total);
+                    }), //prefix tulisan pojok kiri di kolom
+                TextInput::make('diskon')
+                    ->label('Potongan Harga')
+                    ->placeholder('0')
+                    ->numeric()
+                    ->mask(RawJs::make('$money($input, \'.\', \',\', 0)')) // fungsi menambahkan tanda pemisah ribuan untuk memudahkan
+                    ->stripCharacters(',') // menghapus karakter pemisah yang ditambahkan sebelumnya agar terkirim 1000000 bukan 1.000.000
+                    ->prefix('Rp')
+                    ->live()
+                    ->afterStateUpdated(function(Set $set,Get $get, ?string $state){
+                        $bersihkan = function($value){
+                            return (int) preg_replace('/[^0-9\-]/', '', (string) $value);
+                        };
+                        $nominal = $bersihkan($get('nominal'));
+                        $diskon = $bersihkan($state);
+                        $total = $nominal - $diskon;
+                        $set('total', $total);
+                    }), //prefix tulisan pojok kiri di kolom,
+                TextInput::make('total')
+                    ->disabled()
+                    ->numeric()
+                    ->mask(RawJs::make('$money($input, \'.\', \',\', 0)')) // fungsi menambahkan tanda pemisah ribuan untuk memudahkan
+                    ->stripCharacters(',') // menghapus karakter pemisah yang ditambahkan sebelumnya agar terkirim 1000000 bukan 1.000.000
+                    ->prefix('Rp'),
+                DatePicker::make('due_date')
+                    ->label('Jatuh Tempo'),
+                Select::make('tahun_ajaran')
+                    ->label('Tahun Ajaran')
+                    ->options(function () {
+                        return AcademicYear::pluck('name', 'name');
+                    })
             ]);
     }
 }

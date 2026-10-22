@@ -19,9 +19,15 @@ class ScanAttendance extends Page
     protected static ?string $slug = 'scan-absensi';
     protected static string | UnitEnum | null $navigationGroup = 'Absensi';
 
+    public static function shouldRegisterNavigation(): bool
+    {
+        return false; // ✅ Menyembunyikan menu ini dari sidebar
+    }
+
     public ?ElementaryStudent $scannedStudent = null;
     public ?string $message = null;
     public bool $alreadyMarked = false;
+
 
     public function lookupBarcode(string $code): void {
         $this->message = null;
