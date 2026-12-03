@@ -35,6 +35,11 @@ class AttendanceDetailResource extends Resource
     protected static string | UnitEnum | null $navigationGroup = 'Absensi';
     protected static bool $shouldRegisterNavigation = false;
 
+    public static function shouldRegisterNavigation(): bool
+    {
+        return false; // ✅ Menyembunyikan menu ini dari sidebar
+    }
+
     public static function form(Schema $schema): Schema
     {
         return AttendanceDetailForm::configure($schema);

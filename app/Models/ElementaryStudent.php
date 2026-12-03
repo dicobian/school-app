@@ -88,7 +88,7 @@ class ElementaryStudent extends Model
 
     public function totalTagihan(): int|float
     {
-        return $this->bills()->sum('nominal');
+        return $this->bills()->whereDate('due_date', '<', now()->toDateString())->sum('nominal');
     }
 
     public function totalPembayaran(): int|float
@@ -110,57 +110,73 @@ class ElementaryStudent extends Model
     }
 
     public function getSisaTunggakanSppAttribute(): int|float
-    {
-        $tunggakan = $this->bills()->where('nama_tagihan', 'infaq_bulanan_spp')->sum('nominal');
-        $pembayaran = $this->pembayaran()->where('kategori_pembayaran', 'infaq_bulanan_spp')->sum('nominal');
+    {   $kategori = FeeType::where('code', 'infaq_bulanan_spp')->value('id');
+        $tunggakan = $this->bills()->where('fee_type_id', $kategori)->whereDate('due_date', '<', now()->toDateString())->sum('nominal');
+        $pembayaran = $this->bills()->where('fee_type_id', $kategori)->whereDate('due_date', '<', now()->toDateString())->sum('paid_amount');
+        // $pembayaran = $this->pembayaran()->where('kategori_pembayaran', 'infaq_bulanan_spp')->sum('nominal');
         return max(0, $tunggakan - $pembayaran) ;
     }
     public function getSisaTunggakanAdmrMuridBaruAttribute(): int|float
     {
-        $tunggakan = $this->bills()->where('nama_tagihan', 'administrasi_murid_baru')->sum('nominal');
-        $pembayaran = $this->pembayaran()->where('kategori_pembayaran', 'administrasi_murid_baru')->sum('nominal');
+        $kategori = FeeType::where('code', 'administrasi_murid_baru')->value('id');
+        $tunggakan = $this->bills()->where('fee_type_id', $kategori)->sum('nominal');
+        $pembayaran = $this->bills()->where('fee_type_id', $kategori)->sum('paid_amount');
+        // $tunggakan = $this->bills()->where('nama_tagihan', 'administrasi_murid_baru')->sum('nominal');
+        // $pembayaran = $this->pembayaran()->where('kategori_pembayaran', 'administrasi_murid_baru')->sum('nominal');
         return max(0, $tunggakan - $pembayaran) ;
     }
     public function getSisaTunggakanAdmrDaftarUlangAttribute(): int|float
     {
-        $tunggakan = $this->bills()->where('nama_tagihan', 'administrasi_daftar_ulang')->sum('nominal');
-        $pembayaran = $this->pembayaran()->where('kategori_pembayaran', 'administrasi_daftar_ulang')->sum('nominal');
+        // $tunggakan = $this->bills()->where('nama_tagihan', 'administrasi_daftar_ulang')->sum('nominal');
+        // $pembayaran = $this->pembayaran()->where('kategori_pembayaran', 'administrasi_daftar_ulang')->sum('nominal');
+        $kategori = FeeType::where('code', 'administrasi_daftar_ulang')->value('id');
+        $tunggakan = $this->bills()->where('fee_type_id', $kategori)->sum('nominal');
+        $pembayaran = $this->bills()->where('fee_type_id', $kategori)->sum('paid_amount');
         return max(0, $tunggakan - $pembayaran) ;
     }
     public function getSisaTunggakanAdmrKelas6Attribute(): int|float
     {
-        $tunggakan = $this->bills()->where('nama_tagihan', 'administrasi_kelas_6')->sum('nominal');
-        $pembayaran = $this->pembayaran()->where('kategori_pembayaran', 'administrasi_kelas_6')->sum('nominal');
+        // $tunggakan = $this->bills()->where('nama_tagihan', 'administrasi_kelas_6')->sum('nominal');
+        // $pembayaran = $this->pembayaran()->where('kategori_pembayaran', 'administrasi_kelas_6')->sum('nominal');
+        $kategori = FeeType::where('code', 'administrasi_kelas_6')->value('id');
+        $tunggakan = $this->bills()->where('fee_type_id', $kategori)->sum('nominal');
+        $pembayaran = $this->bills()->where('fee_type_id', $kategori)->sum('paid_amount');
         return max(0, $tunggakan - $pembayaran) ;
     }
-    public function getSisaTunggakanBukuPaket1Attribute(): int|float
+    public function getSisaTunggakanBukuPaketAttribute(): int|float
     {
-        $tunggakan = $this->bills()->where('nama_tagihan', 'buku_paket_1')->sum('nominal');
-        $pembayaran = $this->pembayaran()->where('kategori_pembayaran', 'buku_paket_1')->sum('nominal');
-        return max(0, $tunggakan - $pembayaran) ;
-    }
-    public function getSisaTunggakanBukuPaket2Attribute(): int|float
-    {
-        $tunggakan = $this->bills()->where('nama_tagihan', 'buku_paket_2')->sum('nominal');
-        $pembayaran = $this->pembayaran()->where('kategori_pembayaran', 'buku_paket_2')->sum('nominal');
+        // $tunggakan = $this->bills()->where('nama_tagihan', 'buku_paket_1')->sum('nominal');
+        // $pembayaran = $this->pembayaran()->where('kategori_pembayaran', 'buku_paket_1')->sum('nominal');
+        $kategori = FeeType::where('code', 'buku_paket')->value('id');
+        $tunggakan = $this->bills()->where('fee_type_id', $kategori)->sum('nominal');
+        $pembayaran = $this->bills()->where('fee_type_id', $kategori)->sum('paid_amount');
         return max(0, $tunggakan - $pembayaran) ;
     }
     public function getSisaTunggakanFotoIjazahAttribute(): int|float
     {
-        $tunggakan = $this->bills()->where('nama_tagihan', 'foto_ijazah')->sum('nominal');
-        $pembayaran = $this->pembayaran()->where('kategori_pembayaran', 'foto_ijazah')->sum('nominal');
+        // $tunggakan = $this->bills()->where('nama_tagihan', 'foto_ijazah')->sum('nominal');
+        // $pembayaran = $this->pembayaran()->where('kategori_pembayaran', 'foto_ijazah')->sum('nominal');
+        $kategori = FeeType::where('code', 'foto_ijazah')->value('id');
+        $tunggakan = $this->bills()->where('fee_type_id', $kategori)->sum('nominal');
+        $pembayaran = $this->bills()->where('fee_type_id', $kategori)->sum('paid_amount');
         return max(0, $tunggakan - $pembayaran) ;
     }
     public function getSisaTunggakanAkhiruSanahAttribute(): int|float
     {
-        $tunggakan = $this->bills()->where('nama_tagihan', 'akhiru_sanah')->sum('nominal');
-        $pembayaran = $this->pembayaran()->where('kategori_pembayaran', 'akhiru_sanah')->sum('nominal');
+        // $tunggakan = $this->bills()->where('nama_tagihan', 'akhiru_sanah')->sum('nominal');
+        // $pembayaran = $this->pembayaran()->where('kategori_pembayaran', 'akhiru_sanah')->sum('nominal');
+        $kategori = FeeType::where('code', 'akhiru_sanah')->value('id');
+        $tunggakan = $this->bills()->where('fee_type_id', $kategori)->sum('nominal');
+        $pembayaran = $this->bills()->where('fee_type_id', $kategori)->sum('paid_amount');
         return max(0, $tunggakan - $pembayaran) ;
     }
     public function getSisaTunggakanLainAttribute(): int|float
     {
-        $tunggakan = $this->bills()->where('nama_tagihan', 'tunggakan_lain')->sum('nominal');
-        $pembayaran = $this->pembayaran()->where('kategori_pembayaran', 'tunggakan_lain')->sum('nominal');
+        // $tunggakan = $this->bills()->where('nama_tagihan', 'tunggakan_lain')->sum('nominal');
+        // $pembayaran = $this->pembayaran()->where('kategori_pembayaran', 'tunggakan_lain')->sum('nominal');
+        $kategori = FeeType::where('code', 'tunggakan_lain')->value('id');
+        $tunggakan = $this->bills()->where('fee_type_id', $kategori)->sum('nominal');
+        $pembayaran = $this->bills()->where('fee_type_id', $kategori)->sum('paid_amount');
         return max(0, $tunggakan - $pembayaran) ;
     }
 

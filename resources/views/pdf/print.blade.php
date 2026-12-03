@@ -194,47 +194,42 @@
         <tbody>
             <tr>
                 <td class="text-center">{{ 1 }}</td>
-                <td colspan="3">{{ 'infaq_bulanan_spp' }}</td>
+                <td colspan="3">{{ 'Infaq Bulanan' }}</td>
                 <td class="text-right">{{ number_format( $student->sisa_tunggakan_spp, 0, ',', '.') }}</td>
             </tr>
             <tr>
                 <td class="text-center">{{ 2 }}</td>
-                <td colspan="3">{{ 'administrasi_murid_baru' }}</td>
+                <td colspan="3">{{ 'Administrasi Murid Baru' }}</td>
                 <td class="text-right">{{ number_format( $student->sisa_tunggakan_admr_murid_baru, 0, ',', '.') }}</td>
             </tr>
             <tr>
                 <td class="text-center">{{ 3 }}</td>
-                <td colspan="3">{{ 'administrasi_daftar_ulang' }}</td>
+                <td colspan="3">{{ 'Administrasi Daftar Ulang' }}</td>
                 <td class="text-right">{{ number_format($student->sisa_tunggakan_admr_daftar_ulang, 0, ',', '.') }}</td>
             </tr>
             <tr>
                 <td class="text-center">{{ 4 }}</td>
-                <td colspan="3">{{ 'administrasi_kelas_6' }}</td>
+                <td colspan="3">{{ 'Administrasi Kelas 6' }}</td>
                 <td class="text-right">{{ number_format( $student->sisa_tunggakan_admr_kelas_6, 0, ',', '.') }}</td>
             </tr>
             <tr>
                 <td class="text-center">{{ 5 }}</td>
-                <td colspan="3">{{ 'buku_paket_1' }}</td>
-                <td class="text-right">{{ number_format( $student->sisa_tunggakan_buku_paket_1, 0, ',', '.') }}</td>
-            </tr>
-            <tr>
-                <td class="text-center">{{ 6 }}</td>
-                <td colspan="3">{{ 'buku_paket_2' }}</td>
-                <td class="text-right">{{ number_format( $student->sisa_tunggakan_buku_paket_2, 0, ',', '.') }}</td>
+                <td colspan="3">{{ 'Buku Paket' }}</td>
+                <td class="text-right">{{ number_format( $student->sisa_tunggakan_buku_paket, 0, ',', '.') }}</td>
             </tr>
             <tr>
                 <td class="text-center">{{ 7 }}</td>
-                <td colspan="3">{{ 'foto_ijazah' }}</td>
+                <td colspan="3">{{ 'Foto Ijazah' }}</td>
                 <td class="text-right">{{ number_format( $student->sisa_tunggakan_foto_ijazah, 0, ',', '.') }}</td>
             </tr>
             <tr>
                 <td class="text-center">{{ 8 }}</td>
-                <td colspan="3">{{ 'akhiru_sanah' }}</td>
+                <td colspan="3">{{ 'Akhiru Sanah' }}</td>
                 <td class="text-right">{{ number_format( $student->sisa_tunggakan_akhiru_sanah, 0, ',', '.') }}</td>
             </tr>
             <tr>
                 <td class="text-center">{{ 9 }}</td>
-                <td colspan="3">{{ 'tunggakan lain' }}</td>
+                <td colspan="3">{{ 'Tunggakan Lain' }}</td>
                 <td class="text-right">{{ number_format( $student->sisa_tunggakan_lain, 0, ',', '.') }}</td>
             </tr>
 

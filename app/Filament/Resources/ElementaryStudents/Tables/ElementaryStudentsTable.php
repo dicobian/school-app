@@ -14,6 +14,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
 use Filament\Actions\BulkAction;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Dom\Text;
 use Illuminate\Support\Str;
 use ZipArchive;
 use Illuminate\Support\Facades\Storage;
@@ -40,9 +41,11 @@ class ElementaryStudentsTable
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('nik')
                     ->searchable()
+                    ->placeholder('-')
                     ,
                 TextColumn::make('tempat_lahir')
                     ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true)
                     ,
                 TextColumn::make('tanggal_lahir')
                     ->date()
@@ -50,9 +53,11 @@ class ElementaryStudentsTable
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('tingkat_rombel')
                     ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true)
                     ,
                 TextColumn::make('umur')
                     ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true)
                     ,
                 TextColumn::make('status')
                     ->searchable()
@@ -64,6 +69,7 @@ class ElementaryStudentsTable
                     }),
                 TextColumn::make('jenis_kelamin')
                     ->searchable()
+                    ->placeholder('-')
                     ,
                 TextColumn::make('nomor_telepon')
                     ->searchable()
@@ -94,6 +100,11 @@ class ElementaryStudentsTable
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('sisa_tagihan')
+                    ->label('Total Tunggakan')
+                    ->money('IDR')
+                    ->color(fn ($state) => $state > 0 ? 'danger' : 'success')
+
             ])
             ->filters([
                 SelectFilter::make('classroom')

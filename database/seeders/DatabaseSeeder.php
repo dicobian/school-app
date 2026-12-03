@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\AcademicYear;
 use App\Models\Classroom;
 use App\Models\ElementaryStudent;
+use App\Models\FeeType;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -46,5 +47,88 @@ class DatabaseSeeder extends Seeder
         //     ->count(5)
         //     ->has(ElementaryStudent::factory()->count(15), 'students') // 'students' adalah nama fungsi relasi hasMany di Model Classroom
         //     ->create();
+
+        $fee_types = [
+            [
+                'code'          => 'infaq_bulanan_spp',
+                'name'          => 'Infaq Bulanan SPP',
+                'billing_type'  => 'bulanan',
+                'nominal'       => 110000,
+                // 'is_active'     => ''
+            ],
+            [
+                'code'          => 'administrasi_murid_baru',
+                'name'          => 'Administrasi Murid Baru',
+                'billing_type'  => 'sekali',
+                'nominal'       => 250000,
+                // 'is_active'     => ''
+            ],
+            [
+                'code'          => 'administrasi_daftar_ulang',
+                'name'          => 'Administrasi Daftar Ulang',
+                'billing_type'  => 'event',
+                'nominal'       => 250000,
+                // 'is_active'     => ''
+            ],
+            [
+                'code'          => 'administrasi_kelas_6',
+                'name'          => 'Administrasi Kelas 6',
+                'billing_type'  => 'sekali',
+                'nominal'       => 250000,
+                // 'is_active'     => ''
+            ],
+            [
+                'code'          => 'buku_paket',
+                'name'          => 'Buku Paket ',
+                'billing_type'  => 'event',
+                'nominal'       => 600000,
+                // 'is_active'     => ''
+            ],
+            [
+                'code'          => 'foto_ijazah',
+                'name'          => 'Foto Ijazah',
+                'billing_type'  => 'sekali',
+                'nominal'       => 250000,
+                // 'is_active'     => ''
+            ],
+            [
+                'code'          => 'akhiru_sanah',
+                'name'          => 'Akhiru Sanah',
+                'billing_type'  => 'sekali',
+                'nominal'       => 250000,
+                // 'is_active'     => ''
+            ],
+            [
+                'code'          => 'pendaftaran_murid_baru',
+                'name'          => 'Pendaftaran Murid Baru',
+                'billing_type'  => 'sekali',
+                'nominal'       => 250000,
+                // 'is_active'     => ''
+            ],
+            [
+                'code'          => 'lain_lain',
+                'name'          => 'Lain Lain',
+                'billing_type'  => 'event',
+                'nominal'       => 0,
+                // 'is_active'     => ''
+            ],
+
+        ];
+
+        foreach($fee_types as $item){
+            FeeType::create($item);
+        }
+
+        $test = [ //ini bukan variable konstanta class dan variable berbeda disini
+        'infaq_bulanan_spp'          => '110000',//1
+        'administrasi_murid_baru'    => '250000',//2
+        'administrasi_daftar_ulang'  => '500000',//3
+        'administrasi_kelas_6'       => '300000',//4
+        'buku_paket_1'               => '200000',//5
+        'buku_paket_2'               => '200000',//6
+        'foto_ijazah'                => '50000',//7
+        'akhiru_sanah'               => '50000',//8
+        'pendaftaran_murid_baru'     => '350000',//9
+    ];
     }
 }

@@ -13,11 +13,12 @@ return new class extends Migration
     {
         Schema::create('transaksi_pembayarans', function (Blueprint $table) {
             $table->id();
+            $table->string('payment_number')->nullable();
             $table->foreignId('student_id')->constrained('elementary_students')->cascadeOnDelete();
-            $table->string('kategori_pembayaran');
             $table->string('nama_pembayaran');
             $table->date('tanggal_bayar');
-            $table->decimal('nominal', 12, 2); // Nominal SPP (Presisi PostgreSQL)
+            $table->unsignedBigInteger('nominal');
+            $table->text('keterangan')->nullable(); // Nominal SPP (Presisi PostgreSQL)
             $table->timestamps();
         });
     }

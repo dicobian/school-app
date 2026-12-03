@@ -29,6 +29,11 @@ class RekapAbsensi extends Page implements Forms\Contracts\HasForms, Tables\Cont
     protected static ?string $title = 'Rekap Kehadiran Siswa';
     protected string $view = 'filament.pages.rekap-absensi';
 
+    public static function shouldRegisterNavigation(): bool
+    {
+        return false; // ✅ Menyembunyikan menu ini dari sidebar
+    }
+
     // State penampung filter, variable ini nyambung sama yang ada di ->schema([]) binding automatis kayak di react
     public ?string $classroom_id = null;
     public ?string $academic_year = '2025/2026';
